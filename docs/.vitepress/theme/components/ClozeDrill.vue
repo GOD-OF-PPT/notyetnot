@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useData } from 'vitepress'
 
 type Mode = 'key' | 'relay' | 'full'
 
@@ -14,15 +15,12 @@ interface ClozeRow {
   parts: ClozePart[]
 }
 
-const MODES: Record<Mode, { name: string; desc: string; rows: ClozeRow[] }> = {
+const MODES_ZH: Record<Mode, { name: string; desc: string; rows: ClozeRow[] }> = {
   key: {
     name: '模式一 · 核心短语填空',
-    desc: '遮住最容易混淆的五个关键短语，先默念口诀再点击揭晓。',
+    desc: '遮住最容易混淆的关键短语，先默念口诀再点击揭晓。',
     rows: [
-      {
-        label: '① 四不',
-        parts: [{ text: '心不是有，心不是无，心不非有，心不非无。' }]
-      },
+      { label: '① 四不', parts: [{ text: '心不是有，心不是无，心不非有，心不非无。' }] },
       {
         label: '② 两堕',
         parts: [
@@ -105,11 +103,102 @@ const MODES: Record<Mode, { name: string; desc: string; rows: ClozeRow[] }> = {
   }
 }
 
+const MODES_EN: Record<Mode, { name: string; desc: string; rows: ClozeRow[] }> = {
+  key: {
+    name: 'Mode 1 · Key Phrases',
+    desc: 'Recall the most easily confused Classical Chinese phrases from the mnemonic, then tap each blank to verify.',
+    rows: [
+      { label: '① Four Nots', parts: [{ text: '心不是有，心不是无，心不非有，心不非无。' }] },
+      {
+        label: '② Two Falls',
+        parts: [
+          { text: '是有是无，' },
+          { text: '即堕是 (falls into Affirmation)', blank: true, hint: 'Falls into?' },
+          { text: '；非有非无，' },
+          { text: '即堕非 (falls into Negation)', blank: true, hint: 'Falls into?' },
+          { text: '。' }
+        ]
+      },
+      {
+        label: '③ 1st Relay',
+        parts: [
+          { text: '如是，只是 ' },
+          { text: '是非之非 (Negation of Yes/No)', blank: true, hint: 'Head: Negation' },
+          { text: '，未是 ' },
+          { text: '非是非非之是 (Affirmation of Neither)', blank: true, hint: 'Head: Affirmation' },
+          { text: '。' }
+        ]
+      },
+      {
+        label: '④ Two Refut.',
+        parts: [
+          { text: '今以双非破两是，是破非是，' },
+          { text: '犹是非 (still Negation)', blank: true, hint: 'Refute Yes → ?' },
+          { text: '；又以双非破两非，非破非非，' },
+          { text: '即是是 (precisely Affirmation)', blank: true, hint: 'Refute No → ?' },
+          { text: '。' }
+        ]
+      },
+      {
+        label: '⑤ 2nd Relay',
+        parts: [
+          { text: '如是，只是 ' },
+          { text: '非是非非之是 (Affirmation of Neither)', blank: true, hint: 'Relays from ③' },
+          { text: '，未是 ' },
+          { text: '不非不不非、不是不不是 (Non-arising)', blank: true, hint: 'Head: Non-arising' },
+          { text: '。' }
+        ]
+      },
+      {
+        label: '⑥ Closing',
+        parts: [
+          { text: '是非之惑，' },
+          { text: '绵微难见 (continuous & subtle)', blank: true, hint: 'Why hard to see?' },
+          { text: '，' },
+          { text: '神清虑静，细而研之 (examine quietly)', blank: true, hint: 'The only method' },
+          { text: '。' }
+        ]
+      }
+    ]
+  },
+  relay: {
+    name: 'Mode 2 · 6-Block Relay',
+    desc: 'Reconstruct each of the six blocks independently from its structural cue.',
+    rows: [
+      { label: '① Four Nots', parts: [{ text: '心不是有，心不是无，心不非有，心不非无。', blank: true, hint: 'Four Nots (2×2 grid)' }] },
+      { label: '② Two Falls', parts: [{ text: '是有是无，即堕是；非有非无，即堕非。', blank: true, hint: 'Two Falls (+1 / −1)' }] },
+      { label: '③ Merely No', parts: [{ text: '如是，只是是非之非，未是非是非非之是。', blank: true, hint: 'Merely No, not yet Yes' }] },
+      { label: '④ Two Refut.', parts: [{ text: '今以双非破两是，是破非是，犹是非；又以双非破两非，非破非非，即是是。', blank: true, hint: 'Refute Yes → No; Refute No → Yes' }] },
+      { label: '⑤ Merely Yes', parts: [{ text: '如是，只是非是非非之是，未是不非不不非、不是不不是。', blank: true, hint: 'Merely Yes, not yet Non-arising' }] },
+      { label: '⑥ Closing', parts: [{ text: '是非之惑，绵微难见，神清虑静，细而研之。', blank: true, hint: 'Subtle to see — examine quietly' }] }
+    ]
+  },
+  full: {
+    name: 'Mode 3 · Full Text Check',
+    desc: 'Recite the entire passage silently, then tap to verify every clause and break.',
+    rows: [
+      {
+        label: 'Full Text',
+        parts: [
+          {
+            text: '明其是非者：心不是有，心不是无，心不非有，心不非无。是有是无，即堕是；非有非无，即堕非。如是，只是是非之非，未是非是非非之是。今以双非破两是，是破非是，犹是非；又以双非破两非，非破非非，即是是。如是，只是非是非非之是，未是不非不不非、不是不不是。是非之惑，绵微难见，神清虑静，细而研之。',
+            blank: true,
+            hint: 'Tap to reveal full corrected text'
+          }
+        ]
+      }
+    ]
+  }
+}
+
+const { lang } = useData()
+const isEn = computed(() => lang.value.startsWith('en'))
 const mode = ref<Mode>('key')
 const showMantra = ref<boolean>(true)
 const revealed = ref<Record<string, boolean>>({})
 
-const currentRows = computed(() => MODES[mode.value].rows)
+const activeModes = computed(() => (isEn.value ? MODES_EN : MODES_ZH))
+const currentRows = computed(() => activeModes.value[mode.value].rows)
 
 const totalBlanks = computed(() => {
   let count = 0
@@ -154,11 +243,11 @@ function hideAll() {
 </script>
 
 <template>
-  <div class="cloze-box" aria-label="明其是非交互填空记忆练习">
+  <div class="cloze-box" :aria-label="isEn ? 'Interactive Cloze Recall Practice' : '明其是非交互填空记忆练习'">
     <div class="cloze-top">
       <div class="cloze-tabs" role="tablist">
         <button
-          v-for="(cfg, key) in MODES"
+          v-for="(cfg, key) in activeModes"
           :key="key"
           type="button"
           class="nyn-pill"
@@ -168,14 +257,22 @@ function hideAll() {
           {{ cfg.name }}
         </button>
       </div>
-      <div class="cloze-progress">已揭晓 {{ revealedCount }} / {{ totalBlanks }}</div>
+      <div class="cloze-progress">
+        {{ isEn ? `Revealed ${revealedCount} / ${totalBlanks}` : `已揭晓 ${revealedCount} / ${totalBlanks}` }}
+      </div>
     </div>
 
-    <p class="cloze-desc">{{ MODES[mode].desc }}</p>
+    <p class="cloze-desc">{{ activeModes[mode].desc }}</p>
 
     <div v-if="showMantra" class="cloze-mantra">
-      <span>口诀：</span>
-      四不，两堕；只是非，未是是；破是犹非，破非即是；只是是，未是不；绵微难见，细而研之。
+      <template v-if="!isEn">
+        <span>口诀：</span>
+        四不，两堕；只是非，未是是；破是犹非，破非即是；只是是，未是不；绵微难见，细而研之。
+      </template>
+      <template v-else>
+        <span>Mnemonic: </span>
+        Four Nots, Two Falls; Merely Negation, not yet Affirmation; Refute Yes → still No, Refute No → back to Yes; Merely Affirmation, not yet Non-arising; Subtle to see — examine it quietly.
+      </template>
     </div>
 
     <div class="cloze-rows">
@@ -191,7 +288,7 @@ function hideAll() {
               @click="toggleKey(ri, pi)"
             >
               <span v-if="revealed[`${mode}-${ri}-${pi}`]">{{ part.text }}</span>
-              <span v-else class="cb-hint">{{ part.hint || '点此回想' }}</span>
+              <span v-else class="cb-hint">{{ part.hint || (isEn ? 'Tap to recall' : '点此回想') }}</span>
             </button>
             <span v-else>{{ part.text }}</span>
           </template>
@@ -200,10 +297,10 @@ function hideAll() {
     </div>
 
     <div class="cloze-foot">
-      <button type="button" class="nyn-pill" @click="revealAll">全部揭晓</button>
-      <button type="button" class="nyn-pill" @click="hideAll">重新遮住</button>
+      <button type="button" class="nyn-pill" @click="revealAll">{{ isEn ? 'Reveal All' : '全部揭晓' }}</button>
+      <button type="button" class="nyn-pill" @click="hideAll">{{ isEn ? 'Hide All' : '重新遮住' }}</button>
       <button type="button" class="nyn-pill" @click="showMantra = !showMantra">
-        {{ showMantra ? '隐藏口诀提示' : '显示口诀提示' }}
+        {{ isEn ? (showMantra ? 'Hide Mnemonic' : 'Show Mnemonic') : showMantra ? '隐藏口诀提示' : '显示口诀提示' }}
       </button>
     </div>
   </div>
@@ -269,7 +366,7 @@ function hideAll() {
 
 .cloze-row {
   display: grid;
-  grid-template-columns: 88px 1fr;
+  grid-template-columns: 100px 1fr;
   gap: 12px;
   align-items: baseline;
   padding: 12px 14px;
@@ -285,7 +382,7 @@ function hideAll() {
 }
 
 .cr-content {
-  font-size: 16.5px;
+  font-size: 16px;
   line-height: 2.15;
   color: var(--nyn-ink);
 }

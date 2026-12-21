@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useData } from 'vitepress'
 import { PASSAGE_BLOCKS, MISPUNCT_SEGMENTS, type TokenRole } from '../data/shifei-passage'
 
 const props = withDefaults(
@@ -12,6 +13,9 @@ const props = withDefaults(
     defaultShowPos: false
   }
 )
+
+const { lang } = useData()
+const isEn = computed(() => lang.value.startsWith('en'))
 
 const activeId = ref<string>('1')
 const showPos = ref<boolean>(props.defaultShowPos)
@@ -54,11 +58,22 @@ function tokenMark(role: TokenRole): string {
 <template>
   <div class="sf-wrap" :class="{ compact }">
     <div class="sf-bar">
-      <div class="sf-legend" aria-label="色弱友好语义标注说明">
-        <span><span class="nyn-shi">是<sup class="nyn-sup">+</sup></span> 肯定 (+1)</span>
-        <span><span class="nyn-fei">非<sup class="nyn-sup">−</sup></span> 否定 (−1)</span>
-        <span><span class="nyn-bu-true">不<sup class="nyn-sup">○</sup></span> 第4级不起表态 (0)</span>
-        <span class="sf-muted">无色字 = 系词 / 代词</span>
+      <div class="sf-legend" :aria-label="isEn ? 'Color-blind accessible semantic legend' : '色弱友好语义标注说明'">
+        <span>
+          <span class="nyn-shi">是<sup class="nyn-sup">+</sup></span>
+          {{ isEn ? ' Affirm (+1)' : ' 肯定 (+1)' }}
+        </span>
+        <span>
+          <span class="nyn-fei">非<sup class="nyn-sup">−</sup></span>
+          {{ isEn ? ' Negate (−1)' : ' 否定 (−1)' }}
+        </span>
+        <span>
+          <span class="nyn-bu-true">不<sup class="nyn-sup">○</sup></span>
+          {{ isEn ? ' Level-4 Non-arising (0)' : ' 第4级不起表态 (0)' }}
+        </span>
+        <span class="sf-muted">
+          {{ isEn ? 'Uncolored = Copula / Pronoun' : '无色字 = 系词 / 代词' }}
+        </span>
       </div>
       <div class="sf-actions">
         <button
@@ -67,7 +82,15 @@ function tokenMark(role: TokenRole): string {
           :class="{ active: showPos }"
           @click="showPos = !showPos"
         >
-          {{ showPos ? '词性微注：开' : '词性微注' }}
+          {{
+            isEn
+              ? showPos
+                ? 'POS Tags: ON'
+                : 'POS Tags'
+              : showPos
+                ? '词性微注：开'
+                : '词性微注'
+          }}
         </button>
         <button
           type="button"
@@ -75,13 +98,26 @@ function tokenMark(role: TokenRole): string {
           :class="{ active: showMis }"
           @click="showMis = !showMis"
         >
-          {{ showMis ? '回到校正断句' : '常见误断对比' }}
+          {{
+            isEn
+              ? showMis
+                ? 'Back to Corrected Text'
+                : 'Mis-punctuation Diff'
+              : showMis
+                ? '回到校正断句'
+                : '常见误断对比'
+          }}
         </button>
       </div>
     </div>
 
     <!-- 校正断句原文 -->
-    <div v-if="!showMis" class="sf-passage" role="group" aria-label="明其是非校正断句原文">
+    <div
+      v-if="!showMis"
+      class="sf-passage"
+      role="group"
+      :aria-label="isEn ? 'Annotated Classical Chinese Passage' : '明其是非校正断句原文'"
+    >
       <button
         v-for="block in PASSAGE_BLOCKS"
         :key="block.id"
@@ -90,13 +126,16 @@ function tokenMark(role: TokenRole): string {
         :class="{ selected: activeId === block.id }"
         @click="activeId = block.id"
       >
-        <span class="sf-badge">{{ block.badge }}</span>
-        <span class="sf-tokens">
-          <template v-for="(tok, idx) in block.tokens" :key="idx">
-            <span :class="tokenClass(tok.role)" :title="tok.tip">
-              {{ tok.text }}<sup v-if="tokenMark(tok.role)" class="nyn-sup">{{ tokenMark(tok.role) }}</sup><sup v-if="showPos && tok.pos" class="nyn-pos">{{ tok.pos }}</sup>
-            </span>
-          </template>
+        <span class="sf-badge">{{ isEn ? block.badgeEn : block.badge }}</span>
+        <span class="sf-body-col">
+          <span class="sf-tokens">
+            <template v-for="(tok, idx) in block.tokens" :key="idx">
+              <span :class="tokenClass(tok.role)" :title="isEn ? tok.tipEn || tok.tip : tok.tip">
+                {{ tok.text }}<sup v-if="tokenMark(tok.role)" class="nyn-sup">{{ tokenMark(tok.role) }}</sup><sup v-if="showPos && (isEn ? tok.posEn : tok.pos)" class="nyn-pos">{{ isEn ? tok.posEn : tok.pos }}</sup>
+              </span>
+            </template>
+          </span>
+          <span v-if="isEn" class="sf-en-line">{{ block.enLine }}</span>
         </span>
       </button>
     </div>
@@ -109,20 +148,28 @@ function tokenMark(role: TokenRole): string {
           <span v-else>{{ seg.text }}</span>
         </template>
       </p>
-      <p class="sf-mis-note">
+      <p class="sf-mis-note" v-if="!isEn">
         <strong>常见断句为何越读越乱？</strong>
         标红处把核心名词短语「是非之非」「非是非非之是」生生切开，也破坏了第 ③ 块与第 ⑤ 块平行的「只是 X，未是 Y」接力骨架。再次点击右上角可恢复校正断句。
+      </p>
+      <p class="sf-mis-note" v-else>
+        <strong>Why does the common punctuation confuse readers?</strong>
+        The highlighted breaks slice right through the core noun phrases <em>是非之非</em> (“negation of affirmation-and-negation”) and <em>非是非非之是</em> (“affirmation of neither-affirming-nor-negating”), destroying the parallel “merely X, not yet Y” relay between Blocks ③ and ⑤. Click the button above to return to the corrected text.
       </p>
     </div>
 
     <!-- 轻注脚展开区 -->
     <div v-if="!showMis" class="sf-whisper" aria-live="polite">
       <div class="sf-whisper-head">
-        <strong>{{ activeBlock.badge }} · {{ activeBlock.name }}</strong>
-        <span class="sf-whisper-meta">{{ activeBlock.level }} · {{ activeBlock.polarity }}</span>
+        <strong>
+          {{ isEn ? `${activeBlock.badgeEn} · ${activeBlock.nameEn}` : `${activeBlock.badge} · ${activeBlock.name}` }}
+        </strong>
+        <span class="sf-whisper-meta">
+          {{ isEn ? `${activeBlock.levelEn} · ${activeBlock.polarityEn}` : `${activeBlock.level} · ${activeBlock.polarity}` }}
+        </span>
       </div>
-      <p class="sf-whisper-body">{{ activeBlock.summary }}</p>
-      <p class="sf-whisper-extra">{{ activeBlock.extra }}</p>
+      <p class="sf-whisper-body">{{ isEn ? activeBlock.summaryEn : activeBlock.summary }}</p>
+      <p class="sf-whisper-extra">{{ isEn ? activeBlock.extraEn : activeBlock.extra }}</p>
     </div>
   </div>
 </template>
@@ -170,7 +217,7 @@ function tokenMark(role: TokenRole): string {
 
 .sf-clause {
   display: grid;
-  grid-template-columns: 98px 1fr;
+  grid-template-columns: 112px 1fr;
   gap: 12px;
   align-items: baseline;
   width: 100%;
@@ -204,10 +251,24 @@ function tokenMark(role: TokenRole): string {
   font-weight: 600;
 }
 
+.sf-body-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
 .sf-tokens {
   font-size: 19px;
   line-height: 2.25;
   letter-spacing: 0.04em;
+}
+
+.sf-en-line {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--nyn-muted);
+  font-style: italic;
 }
 
 .compact .sf-tokens {

@@ -6,7 +6,8 @@
 
 **not yet not**：“未是不”。只是非，未是是；只是是，未是不。
 
-- **正式线上地址**：https://notnotyes.com（`www.notnotyes.com` 自动 301 跳转至根域名）
+- **正式线上地址（中文）**：https://notnotyes.com（`www.notnotyes.com` 自动 301 跳转至根域名）
+- **正式线上地址（English）**：https://notnotyes.com/en/
 - **Workers 备用预览地址**：https://notyetnot.gordonhu2025.workers.dev
 
 ## 视觉与交互设计

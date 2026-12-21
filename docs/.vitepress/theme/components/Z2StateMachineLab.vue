@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useData } from 'vitepress'
 
 type EdgeKey = '' | 's2f' | 'f2s' | 'loop-s' | 'loop-f' | 'bounce'
+
+const { lang } = useData()
+const isEn = computed(() => lang.value.startsWith('en'))
 
 const polarity = ref<1 | -1>(1)
 const sequence = ref<Array<1 | -1>>([1])
 const lastEdge = ref<EdgeKey>('')
-const customNote = ref<string>('')
 const isBounce = ref<boolean>(false)
 
 const stepCount = computed(() => sequence.value.length - 1)
@@ -30,27 +33,35 @@ const trailLabel = computed(() =>
     .join(' → ')
 )
 
-const noteHtml = computed(() => {
-  if (customNote.value) return customNote.value
+const noteText = computed(() => {
+  if (isBounce.value) {
+    return isEn.value
+      ? 'Theorem 4 (Unspeakable · Bounced back to +1): Asserting “I am at 0” is an affirmative act (+1); the dashed red arc bounces you straight back to Affirm (+1).'
+      : '定理 4（不可说 · 反弹回 +1）：说出“我处于 0”本身即是一次肯定主张，最外层动作为 +1，虚线弧将其直接弹回左侧「是 +1」节点！'
+  }
   if (stepCount.value === 0) {
-    return '点击「是 ×(+1)」或「非 ×(−1)」，观察左侧状态机与右侧振荡波形：折线会反复穿过 0 线，却永远不会停在 0 上。'
+    return isEn.value
+      ? 'Tap “Affirm ×(+1)” or “Negate ×(−1)” and watch the state machine and waveform: the trace crosses 0 repeatedly, yet never lands on 0.'
+      : '点击「是 ×(+1)」或「非 ×(−1)」，观察左侧状态机与右侧振荡波形：折线会反复穿过 0 线，却永远不会停在 0 上。'
   }
   if (stepCount.value >= 5) {
-    return `定理 1–3 验证显现：已执行 ${stepCount.value} 步操作，状态始终封闭在左框 S = {+1, −1} 内，连续取反振荡无极限，无法跨越虚线进入 0。`
+    return isEn.value
+      ? `Theorems 1–3 verified: after ${stepCount.value} steps, the state stays locked inside S = {+1, −1}. Oscillation has no limit and cannot cross the dashed boundary to 0.`
+      : `定理 1–3 验证显现：已执行 ${stepCount.value} 步操作，状态始终封闭在左框 S = {+1, −1} 内，连续取反振荡无极限，无法跨越虚线进入 0。`
   }
-  return `当前状态 p_${stepCount.value} = ${polarity.value === 1 ? '+1（堕是）' : '−1（堕非）'}。看看右侧虚线外的第 4 级：没有任何入边通向 0。`
+  return isEn.value
+    ? `State p_${stepCount.value} = ${polarity.value === 1 ? '+1 (Affirm)' : '−1 (Negate)'}. Notice Level 4 beyond the dashed boundary: no arrow leads to 0.`
+    : `当前状态 p_${stepCount.value} = ${polarity.value === 1 ? '+1（堕是）' : '−1（堕非）'}。看看右侧虚线外的第 4 级：没有任何入边通向 0。`
 })
 
 function applyShi() {
   isBounce.value = false
-  customNote.value = ''
   lastEdge.value = polarity.value === 1 ? 'loop-s' : 'loop-f'
   sequence.value.push(polarity.value)
 }
 
 function applyFei() {
   isBounce.value = false
-  customNote.value = ''
   lastEdge.value = polarity.value === 1 ? 's2f' : 'f2s'
   polarity.value = polarity.value === 1 ? -1 : 1
   sequence.value.push(polarity.value)
@@ -61,8 +72,6 @@ function claimZero() {
   sequence.value.push(1)
   lastEdge.value = 'bounce'
   isBounce.value = true
-  customNote.value =
-    '定理 4（不可说 · 反弹回 +1）：说出“我处于 0”本身即是一次肯定主张，最外层动作为 +1，虚线弧将其直接弹回左侧「是 +1」节点！'
 }
 
 function reset() {
@@ -70,24 +79,42 @@ function reset() {
   sequence.value = [1]
   lastEdge.value = ''
   isBounce.value = false
-  customNote.value = ''
 }
 </script>
 
 <template>
-  <div class="z2-lab" aria-label="Z2 状态转移机与极性振荡交互实验室">
+  <div
+    class="z2-lab"
+    :aria-label="isEn ? 'Interactive Z2 State Machine and Polarity Lab' : 'Z2 状态转移机与极性振荡交互实验室'"
+  >
     <div class="z2-head">
       <div>
-        <div class="z2-title">交互式 Z₂ 状态转移机 &amp; ±1 极性实验室</div>
-        <div class="z2-sub">亲手尝试能否从闭环 S = {+1, −1} 走到虚线外的 0</div>
+        <div class="z2-title">
+          {{ isEn ? 'Interactive Z₂ State Machine & ±1 Polarity Lab' : '交互式 Z₂ 状态转移机 & ±1 极性实验室' }}
+        </div>
+        <div class="z2-sub">
+          {{
+            isEn
+              ? 'Try reaching 0 outside the dashed boundary from the closed loop S = {+1, −1}'
+              : '亲手尝试能否从闭环 S = {+1, −1} 走到虚线外的 0'
+          }}
+        </div>
       </div>
-      <span class="z2-chip">S 对 × 封闭 · 0 ∉ S</span>
+      <span class="z2-chip">{{ isEn ? 'S closed under × · 0 ∉ S' : 'S 对 × 封闭 · 0 ∉ S' }}</span>
     </div>
 
     <div class="z2-grid">
       <!-- 左：SVG Z2 状态转移图 -->
       <div class="z2-svg-box">
-        <svg viewBox="0 0 500 248" role="img" aria-label="Z2 状态机：是+1与非-1闭环，0在虚线隔离区外无入边">
+        <svg
+          viewBox="0 0 500 248"
+          role="img"
+          :aria-label="
+            isEn
+              ? 'Z2 State Machine: Affirm +1 and Negate -1 loop, with isolated 0 outside dashed line'
+              : 'Z2 状态机：是+1与非-1闭环，0在虚线隔离区外无入边'
+          "
+        >
           <defs>
             <marker id="z2-arr-idle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--nyn-faint)" />
@@ -111,8 +138,8 @@ function reset() {
             stroke="var(--nyn-hair-strong)"
             stroke-width="1.3"
           />
-          <text x="18" y="34" font-size="14" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
-            闭合群 S = { +1, −1 }
+          <text x="18" y="34" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
+            {{ isEn ? 'Closed Group S = { +1, −1 }' : '闭合群 S = { +1, −1 }' }}
           </text>
 
           <!-- 翻转弧：是 -> 非 -->
@@ -124,8 +151,8 @@ function reset() {
             :stroke-width="lastEdge === 's2f' ? 3.2 : 1.8"
             :marker-end="lastEdge === 's2f' ? 'url(#z2-arr-fei)' : 'url(#z2-arr-idle)'"
           />
-          <text x="166" y="75" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
-            非 ×(−1)
+          <text x="166" y="75" text-anchor="middle" font-size="13" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
+            {{ isEn ? 'Neg ×(−1)' : '非 ×(−1)' }}
           </text>
 
           <!-- 翻转弧：非 -> 是 -->
@@ -137,8 +164,8 @@ function reset() {
             :stroke-width="lastEdge === 'f2s' ? 3.2 : 1.8"
             :marker-end="lastEdge === 'f2s' ? 'url(#z2-arr-shi)' : 'url(#z2-arr-idle)'"
           />
-          <text x="166" y="198" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
-            非 ×(−1)
+          <text x="166" y="198" text-anchor="middle" font-size="13" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
+            {{ isEn ? 'Neg ×(−1)' : '非 ×(−1)' }}
           </text>
 
           <!-- 自环：是 (+1) -->
@@ -150,8 +177,8 @@ function reset() {
             :stroke-width="lastEdge === 'loop-s' ? 3.2 : 1.7"
             :marker-end="lastEdge === 'loop-s' ? 'url(#z2-arr-shi)' : 'url(#z2-arr-idle)'"
           />
-          <text x="48" y="60" text-anchor="middle" font-size="13" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
-            是 ×(+1)
+          <text x="52" y="60" text-anchor="middle" font-size="12.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
+            {{ isEn ? 'Aff ×(+1)' : '是 ×(+1)' }}
           </text>
 
           <!-- 自环：非 (+1) -->
@@ -163,8 +190,8 @@ function reset() {
             :stroke-width="lastEdge === 'loop-f' ? 3.2 : 1.7"
             :marker-end="lastEdge === 'loop-f' ? 'url(#z2-arr-fei)' : 'url(#z2-arr-idle)'"
           />
-          <text x="284" y="60" text-anchor="middle" font-size="13" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
-            是 ×(+1)
+          <text x="280" y="60" text-anchor="middle" font-size="12.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
+            {{ isEn ? 'Aff ×(+1)' : '是 ×(+1)' }}
           </text>
 
           <!-- 节点：是 (+1) -->
@@ -178,7 +205,9 @@ function reset() {
               :stroke-width="polarity === 1 ? 3.4 : 1.6"
               class="z2-ring"
             />
-            <text x="84" y="125" text-anchor="middle" font-size="18" font-weight="700" fill="var(--nyn-shi)">是</text>
+            <text x="84" y="125" text-anchor="middle" :font-size="isEn ? 15 : 18" font-weight="700" fill="var(--nyn-shi)">
+              {{ isEn ? 'Affirm' : '是' }}
+            </text>
             <text x="84" y="146" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-shi)">+1</text>
           </g>
 
@@ -193,7 +222,9 @@ function reset() {
               :stroke-width="polarity === -1 ? 3.4 : 1.6"
               class="z2-ring"
             />
-            <text x="248" y="125" text-anchor="middle" font-size="18" font-weight="700" fill="var(--nyn-fei)">非</text>
+            <text x="248" y="125" text-anchor="middle" :font-size="isEn ? 15 : 18" font-weight="700" fill="var(--nyn-fei)">
+              {{ isEn ? 'Negate' : '非' }}
+            </text>
             <text x="248" y="146" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-fei)">−1</text>
           </g>
 
@@ -211,9 +242,13 @@ function reset() {
               stroke-width="1.8"
               stroke-dasharray="5 4"
             />
-            <text x="424" y="120" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--nyn-muted)">不非不不非</text>
+            <text x="424" y="120" text-anchor="middle" font-size="14" font-weight="600" fill="var(--nyn-muted)">
+              {{ isEn ? 'Level 4' : '不非不不非' }}
+            </text>
             <text x="424" y="142" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-bu)">0 ∉ S</text>
-            <text x="424" y="192" text-anchor="middle" font-size="13.5" fill="var(--nyn-muted)">无箭头通向此处</text>
+            <text x="424" y="192" text-anchor="middle" font-size="13" fill="var(--nyn-muted)">
+              {{ isEn ? 'No incoming arrows' : '无箭头通向此处' }}
+            </text>
           </g>
 
           <!-- 定理 4 红色虚线反弹弧 -->
@@ -236,25 +271,41 @@ function reset() {
           <div>
             <div class="z2-kicker">CURRENT STATE</div>
             <div class="z2-val" :style="{ color: polarity === 1 ? 'var(--nyn-shi)' : 'var(--nyn-fei)' }">
-              {{ polarity === 1 ? '+1 · 堕是' : '−1 · 堕非' }}
+              {{
+                isEn
+                  ? polarity === 1
+                    ? '+1 · Affirm'
+                    : '−1 · Negate'
+                  : polarity === 1
+                    ? '+1 · 堕是'
+                    : '−1 · 堕非'
+              }}
             </div>
           </div>
           <div class="z2-step">k = <strong>{{ stepCount }}</strong></div>
         </div>
 
         <div class="z2-btns">
-          <button type="button" class="z2-btn is-shi" @click="applyShi">是 · ×(+1)</button>
-          <button type="button" class="z2-btn is-fei" @click="applyFei">非 · ×(−1)</button>
-          <button type="button" class="z2-btn is-zero" @click="claimZero">主张「我处于 0」</button>
-          <button type="button" class="z2-btn is-reset" @click="reset">重置 k = 0</button>
+          <button type="button" class="z2-btn is-shi" @click="applyShi">
+            {{ isEn ? 'Affirm ×(+1)' : '是 · ×(+1)' }}
+          </button>
+          <button type="button" class="z2-btn is-fei" @click="applyFei">
+            {{ isEn ? 'Negate ×(−1)' : '非 · ×(−1)' }}
+          </button>
+          <button type="button" class="z2-btn is-zero" @click="claimZero">
+            {{ isEn ? 'Claim “I am at 0”' : '主张「我处于 0」' }}
+          </button>
+          <button type="button" class="z2-btn is-reset" @click="reset">
+            {{ isEn ? 'Reset k = 0' : '重置 k = 0' }}
+          </button>
         </div>
 
         <div class="z2-wave-box">
           <div class="z2-wave-head">
-            <span>振荡波形 p_k = (−1)^k p_0</span>
+            <span>{{ isEn ? 'Oscillation p_k = (−1)^k p_0' : '振荡波形 p_k = (−1)^k p_0' }}</span>
             <span>{{ trailLabel }}</span>
           </div>
-          <svg viewBox="0 0 360 72" width="100%" height="72" role="img" aria-label="极性振荡折线图">
+          <svg viewBox="0 0 360 72" width="100%" height="72" role="img" :aria-label="isEn ? 'Polarity oscillation chart' : '极性振荡折线图'">
             <line x1="26" y1="36" x2="348" y2="36" stroke="var(--nyn-hair-strong)" stroke-dasharray="3 3" stroke-width="1" />
             <text x="4" y="19" font-size="10" font-family="var(--vp-font-family-mono)" fill="var(--nyn-shi)">+1</text>
             <text x="11" y="39" font-size="10" font-family="var(--vp-font-family-mono)" fill="var(--nyn-faint)">0</text>
@@ -272,7 +323,7 @@ function reset() {
         </div>
 
         <div class="z2-note" :class="{ bounce: isBounce }" aria-live="polite">
-          {{ noteHtml }}
+          {{ noteText }}
         </div>
       </div>
     </div>
@@ -397,9 +448,9 @@ function reset() {
 
 .z2-btn {
   font-family: var(--vp-font-family-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 10px 10px;
+  padding: 10px 8px;
   border-radius: 6px;
   cursor: pointer;
   border: 1.5px solid transparent;
@@ -479,6 +530,14 @@ function reset() {
   }
   .z2-svg-box {
     padding: 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .z2-btn {
+    font-size: 11px;
+    padding: 10px 4px;
+    white-space: nowrap;
   }
 }
 </style>

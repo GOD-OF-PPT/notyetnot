@@ -3,6 +3,10 @@
   "name": "notyetnot",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "notnotyes.com", "custom_domain": true },
+    { "pattern": "www.notnotyes.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./docs/.vitepress/dist",
     "html_handling": "auto-trailing-slash",
@@ -14,9 +18,4 @@
       "enabled": true
     }
   }
-  // 待 notyetnot.com 域名申请并接入 Cloudflare DNS 后，取消下方注释执行 npm run deploy 即可一键绑定自定义域名：
-  // "routes": [
-  //   { "pattern": "notyetnot.com", "custom_domain": true },
-  //   { "pattern": "www.notyetnot.com", "custom_domain": true }
-  // ]
 }

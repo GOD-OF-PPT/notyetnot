@@ -6,8 +6,8 @@
 
 **not yet not**：“未是不”。只是非，未是是；只是是，未是不。
 
-- **在线预览（Cloudflare Workers）**：https://notyetnot.gordonhu2025.workers.dev
-- **规划自定义域名**：`notyetnot.com`（待域名注册完成后接入）
+- **正式线上地址**：https://notnotyes.com（`www.notnotyes.com` 自动 301 跳转至根域名）
+- **Workers 备用预览地址**：https://notyetnot.gordonhu2025.workers.dev
 
 ## 视觉与交互设计
 
@@ -43,22 +43,10 @@ npm run docs:build
 npm run deploy
 ```
 
-## 待域名申请完毕后的绑定与转发步骤
+## 域名与部署架构
 
-当 `notyetnot.com` 注册完成并将 DNS 托管至 Cloudflare 后，按以下两步即可完成自定义域名绑定与域名转发：
-
-1. **绑定自定义域名（自动配置 HTTPS）**：打开 `wrangler.jsonc`，取消 `routes` 注释并重新执行部署：
-   ```jsonc
-   "routes": [
-     { "pattern": "notyetnot.com", "custom_domain": true },
-     { "pattern": "www.notyetnot.com", "custom_domain": true }
-   ]
-   ```
-   ```bash
-   npm run deploy
-   ```
-2. **配置域名转发（`www` → 主域名 301 重定向）**：在 Cloudflare 控制台进入 `notyetnot.com` 站点 → **Rules → Redirect Rules**，选择官方模板 **Redirect from WWW to Root**，即可将 `https://www.notyetnot.com/*` 永久转发至 `https://notyetnot.com/$1`。
+站点已通过 Cloudflare Workers Static Assets 正式绑定至 `notnotyes.com` 与 `www.notnotyes.com`（配置见 `wrangler.jsonc`），并通过 Cloudflare Redirect Rules 自动将 `https://www.notnotyes.com/*` 301 永久重定向至 `https://notnotyes.com/$1`，同时完整保留域名原有 Google Workspace 邮件解析记录（MX / SPF / DKIM）。
 
 ## 状态
 
-网站已完成开发、全站 TDK/SEO 配置与 Cloudflare Workers 线上部署。
+网站已完成开发、移动端兼容优化、全站 TDK/SEO 配置、Cloudflare Workers 部署与 `notnotyes.com` 正式域名上线。

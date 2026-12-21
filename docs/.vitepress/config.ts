@@ -1,6 +1,6 @@
 import { defineConfig, type HeadConfig } from 'vitepress'
 
-const SITE_URL = 'https://notyetnot.com'
+const SITE_URL = 'https://notnotyes.com'
 const DEFAULT_TITLE = '细而研之 — 永嘉玄觉《禅宗永嘉集》“明其是非”段精读 | notyetnot'
 const DEFAULT_DESC =
   '永嘉玄觉《禅宗永嘉集》“明其是非”段精读：从逐字训诂、表态楼梯到流程图与 Z₂ 数学模型，辨明肯定与否定连绵细微的是非之惑。'

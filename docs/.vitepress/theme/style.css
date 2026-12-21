@@ -344,6 +344,10 @@ mjx-container[display='true'] {
     display: block;
     overflow-x: auto;
   }
+  mjx-container[display='true'] {
+    font-size: 92%;
+    padding: 8px 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -14,7 +14,9 @@ import MirrorAxisDemo from './MirrorAxisDemo.vue'
       </h1>
       <p class="zen-sub">
         永嘉玄觉《禅宗永嘉集》“明其是非”段精读<br />
-        <span class="zen-formula">not yet not（未是不）：只是非，未是是；只是是，未是不</span>
+        <span class="zen-formula">
+          <span class="zf-part">not yet not（未是不）</span><span class="zf-sep">：</span><span class="zf-part">只是非，未是是；只是是，未是不</span>
+        </span>
       </p>
       <div class="zen-hero-links" aria-label="快捷阅读入口">
         <a href="/quick" class="zen-cta primary">五分钟读懂</a>
@@ -181,6 +183,14 @@ import MirrorAxisDemo from './MirrorAxisDemo.vue'
   font-family: var(--vp-font-family-mono);
   font-size: 12.5px;
   color: var(--nyn-faint);
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 2px;
+}
+
+.zf-part {
+  white-space: nowrap;
 }
 
 .zen-hero-links {
@@ -399,6 +409,16 @@ import MirrorAxisDemo from './MirrorAxisDemo.vue'
 @media (max-width: 640px) {
   .zen-opening {
     padding: 48px 0 42px;
+  }
+  .zf-sep {
+    display: none;
+  }
+  .zen-formula {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: 4px;
+    font-size: 12px;
   }
   .zen-ladder li,
   .zen-path-row {

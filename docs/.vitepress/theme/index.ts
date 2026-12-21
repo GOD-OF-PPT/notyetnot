@@ -13,6 +13,7 @@ import StaircaseFlowchart from './components/StaircaseFlowchart.vue'
 import RefereeTheater from './components/RefereeTheater.vue'
 import ClozeDrill from './components/ClozeDrill.vue'
 import GlossaryFilter from './components/GlossaryFilter.vue'
+import RelayDiagram from './components/RelayDiagram.vue'
 
 const ZenNotFound = () =>
   h(
@@ -124,5 +125,6 @@ export default {
     app.component('RefereeTheater', RefereeTheater)
     app.component('ClozeDrill', ClozeDrill)
     app.component('GlossaryFilter', GlossaryFilter)
+    app.component('RelayDiagram', RelayDiagram)
   }
 } satisfies Theme

@@ -87,7 +87,7 @@ function reset() {
     <div class="z2-grid">
       <!-- 左：SVG Z2 状态转移图 -->
       <div class="z2-svg-box">
-        <svg viewBox="0 0 540 248" role="img" aria-label="Z2 状态机：是+1与非-1闭环，0在虚线隔离区外无入边">
+        <svg viewBox="0 0 500 248" role="img" aria-label="Z2 状态机：是+1与非-1闭环，0在虚线隔离区外无入边">
           <defs>
             <marker id="z2-arr-idle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--nyn-faint)" />
@@ -102,126 +102,126 @@ function reset() {
 
           <!-- 左侧闭合群 S -->
           <rect
-            x="10"
-            y="14"
-            width="342"
-            height="218"
+            x="6"
+            y="10"
+            width="320"
+            height="224"
             rx="10"
             fill="var(--nyn-bg)"
             stroke="var(--nyn-hair-strong)"
-            stroke-width="1.2"
+            stroke-width="1.3"
           />
-          <text x="24" y="36" font-size="11.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-faint)">
+          <text x="18" y="34" font-size="14" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
             闭合群 S = { +1, −1 }
           </text>
 
           <!-- 翻转弧：是 -> 非 -->
           <path
-            d="M 122 104 Q 182 62 242 104"
+            d="M 112 104 Q 166 64 220 104"
             fill="none"
             class="z2-edge"
             :stroke="lastEdge === 's2f' ? 'var(--nyn-fei)' : 'var(--nyn-faint)'"
-            :stroke-width="lastEdge === 's2f' ? 3 : 1.7"
+            :stroke-width="lastEdge === 's2f' ? 3.2 : 1.8"
             :marker-end="lastEdge === 's2f' ? 'url(#z2-arr-fei)' : 'url(#z2-arr-idle)'"
           />
-          <text x="182" y="74" text-anchor="middle" font-size="11" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
-            非：× (−1)
+          <text x="166" y="75" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
+            非 ×(−1)
           </text>
 
           <!-- 翻转弧：非 -> 是 -->
           <path
-            d="M 242 152 Q 182 194 122 152"
+            d="M 220 154 Q 166 196 112 154"
             fill="none"
             class="z2-edge"
             :stroke="lastEdge === 'f2s' ? 'var(--nyn-shi)' : 'var(--nyn-faint)'"
-            :stroke-width="lastEdge === 'f2s' ? 3 : 1.7"
+            :stroke-width="lastEdge === 'f2s' ? 3.2 : 1.8"
             :marker-end="lastEdge === 'f2s' ? 'url(#z2-arr-shi)' : 'url(#z2-arr-idle)'"
           />
-          <text x="182" y="193" text-anchor="middle" font-size="11" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
-            非：× (−1)
+          <text x="166" y="198" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
+            非 ×(−1)
           </text>
 
           <!-- 自环：是 (+1) -->
           <path
-            d="M 64 102 C 30 62, 30 194, 64 154"
+            d="M 54 102 C 20 62, 20 196, 54 156"
             fill="none"
             class="z2-edge"
             :stroke="lastEdge === 'loop-s' ? 'var(--nyn-shi)' : 'var(--nyn-faint)'"
-            :stroke-width="lastEdge === 'loop-s' ? 3 : 1.6"
+            :stroke-width="lastEdge === 'loop-s' ? 3.2 : 1.7"
             :marker-end="lastEdge === 'loop-s' ? 'url(#z2-arr-shi)' : 'url(#z2-arr-idle)'"
           />
-          <text x="46" y="57" text-anchor="middle" font-size="10.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-faint)">
+          <text x="48" y="60" text-anchor="middle" font-size="13" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
             是 ×(+1)
           </text>
 
           <!-- 自环：非 (+1) -->
           <path
-            d="M 300 102 C 334 62, 334 194, 300 154"
+            d="M 278 102 C 312 62, 312 196, 278 156"
             fill="none"
             class="z2-edge"
             :stroke="lastEdge === 'loop-f' ? 'var(--nyn-fei)' : 'var(--nyn-faint)'"
-            :stroke-width="lastEdge === 'loop-f' ? 3 : 1.6"
+            :stroke-width="lastEdge === 'loop-f' ? 3.2 : 1.7"
             :marker-end="lastEdge === 'loop-f' ? 'url(#z2-arr-fei)' : 'url(#z2-arr-idle)'"
           />
-          <text x="318" y="57" text-anchor="middle" font-size="10.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-faint)">
+          <text x="284" y="60" text-anchor="middle" font-size="13" font-family="var(--vp-font-family-mono)" fill="var(--nyn-muted)">
             是 ×(+1)
           </text>
 
           <!-- 节点：是 (+1) -->
           <g>
             <circle
-              cx="94"
-              cy="128"
+              cx="84"
+              cy="129"
               r="34"
               :fill="polarity === 1 ? 'var(--nyn-shi-bg)' : 'var(--nyn-bg)'"
               stroke="var(--nyn-shi)"
-              :stroke-width="polarity === 1 ? 3.2 : 1.5"
+              :stroke-width="polarity === 1 ? 3.4 : 1.6"
               class="z2-ring"
             />
-            <text x="94" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="var(--nyn-shi)">是</text>
-            <text x="94" y="143" text-anchor="middle" font-size="12" font-family="var(--vp-font-family-mono)" fill="var(--nyn-shi)">+1</text>
+            <text x="84" y="125" text-anchor="middle" font-size="18" font-weight="700" fill="var(--nyn-shi)">是</text>
+            <text x="84" y="146" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-shi)">+1</text>
           </g>
 
           <!-- 节点：非 (-1) -->
           <g>
             <circle
-              cx="270"
-              cy="128"
+              cx="248"
+              cy="129"
               r="34"
               :fill="polarity === -1 ? 'var(--nyn-fei-bg)' : 'var(--nyn-bg)'"
               stroke="var(--nyn-fei)"
-              :stroke-width="polarity === -1 ? 3.2 : 1.5"
+              :stroke-width="polarity === -1 ? 3.4 : 1.6"
               class="z2-ring"
             />
-            <text x="270" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="var(--nyn-fei)">非</text>
-            <text x="270" y="143" text-anchor="middle" font-size="12" font-family="var(--vp-font-family-mono)" fill="var(--nyn-fei)">−1</text>
+            <text x="248" y="125" text-anchor="middle" font-size="18" font-weight="700" fill="var(--nyn-fei)">非</text>
+            <text x="248" y="146" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-fei)">−1</text>
           </g>
 
           <!-- 虚线隔离边界 -->
-          <line x1="370" y1="22" x2="370" y2="226" stroke="var(--nyn-hair-strong)" stroke-width="1.4" stroke-dasharray="5 5" />
+          <line x1="342" y1="18" x2="342" y2="230" stroke="var(--nyn-hair-strong)" stroke-width="1.5" stroke-dasharray="5 5" />
 
           <!-- 右侧孤立节点：0 -->
           <g class="z2-zero-node" @click="claimZero">
             <circle
-              cx="456"
-              cy="128"
-              r="38"
+              cx="424"
+              cy="126"
+              r="42"
               fill="var(--nyn-bg)"
               stroke="var(--nyn-bu)"
-              stroke-width="1.7"
+              stroke-width="1.8"
               stroke-dasharray="5 4"
             />
-            <text x="456" y="121" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--nyn-muted)">不非不不非</text>
-            <text x="456" y="140" text-anchor="middle" font-size="12" font-family="var(--vp-font-family-mono)" fill="var(--nyn-bu)">0 ∉ S</text>
-            <text x="456" y="188" text-anchor="middle" font-size="11.5" fill="var(--nyn-faint)">没有任何箭头通向这里</text>
+            <text x="424" y="120" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--nyn-muted)">不非不不非</text>
+            <text x="424" y="142" text-anchor="middle" font-size="13.5" font-family="var(--vp-font-family-mono)" fill="var(--nyn-bu)">0 ∉ S</text>
+            <text x="424" y="192" text-anchor="middle" font-size="13.5" fill="var(--nyn-muted)">无箭头通向此处</text>
           </g>
 
           <!-- 定理 4 红色虚线反弹弧 -->
           <path
-            d="M 418 112 Q 260 10 110 95"
+            d="M 384 106 Q 242 8 100 94"
             fill="none"
             stroke="var(--nyn-shi)"
-            stroke-width="2.4"
+            stroke-width="2.6"
             stroke-dasharray="5 4"
             marker-end="url(#z2-arr-shi)"
             :opacity="isBounce ? 1 : 0"
@@ -470,6 +470,15 @@ function reset() {
 @media (max-width: 820px) {
   .z2-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .z2-lab {
+    padding: 16px 10px;
+  }
+  .z2-svg-box {
+    padding: 6px;
   }
 }
 </style>

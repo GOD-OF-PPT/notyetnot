@@ -3,7 +3,7 @@ const SEVEN_CHARS = [
   { char: '是', pos: '指示代词', gloss: '这一（破）', tone: 'neutral' },
   { char: '破', pos: '动词', gloss: '破除', tone: 'neutral' },
   { char: '非', pos: '动词', gloss: '否定 (−1)', tone: 'fei' },
-  { char: '是', pos: '动词名物化', gloss: '肯定 (+1)', tone: 'shi' },
+  { char: '是', pos: '名物化', gloss: '肯定 (+1)', tone: 'shi' },
   { char: '犹', pos: '副词', gloss: '仍然', tone: 'neutral' },
   { char: '是', pos: '系词', gloss: '是', tone: 'neutral' },
   { char: '非', pos: '名词化', gloss: '非一边 (−1)', tone: 'fei' }
@@ -105,6 +105,7 @@ const SEVEN_CHARS = [
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
   color: var(--nyn-muted);
+  white-space: nowrap;
 }
 
 .d-gloss {

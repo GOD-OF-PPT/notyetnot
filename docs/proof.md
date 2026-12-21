@@ -39,11 +39,16 @@ next:
 
 **公理 1（只看动作，不看内容）：** 极性只由最外层的动作决定，和内容无关。
 
-$$\operatorname{pol}(\text{是无}) = +1 \quad \text{（内容是“无”，动作却是“是”）}$$
+$$\operatorname{pol}(\text{是无}) = +1$$
+
+（内容是“无”，动作却是“是”。）
 
 **公理 2（复合即相乘）：** 对一个表态再施加一个动作，极性相乘。
 
-$$\operatorname{pol}(\text{非}(j)) = (-1) \cdot \operatorname{pol}(j), \qquad \operatorname{pol}(\text{是}(j)) = (+1) \cdot \operatorname{pol}(j)$$
+$$\begin{aligned}
+\operatorname{pol}(\text{非}(j)) &= (-1) \cdot \operatorname{pol}(j), \\
+\operatorname{pol}(\text{是}(j)) &= (+1) \cdot \operatorname{pol}(j)
+\end{aligned}$$
 
 数学上，$(S, \times)$ 就是只有两个元素的群 $\mathbb{Z}_2$。
 
@@ -108,11 +113,17 @@ $$\operatorname{pol}(\text{“我处于 } 0 \text{”}) = +1 \in S$$
 
 如果把第 4 级里的“不”也当作取反（乘以 $-1$）来算：
 
-$$\text{不非} = (-1)(-1) = +1, \qquad \text{不不非} = (-1)(-1)(-1) = -1$$
+$$\begin{aligned}
+\text{不非} &= (-1)(-1) = +1, \\
+\text{不不非} &= (-1)(-1)(-1) = -1
+\end{aligned}$$
 
 “不非，又不不非”要求同一个值同时等于 $+1$ 和 $-1$，在 $S$ 中无解。同理：
 
-$$\text{不是} = (-1)(+1) = -1, \qquad \text{不不是} = (-1)(-1)(+1) = +1$$
+$$\begin{aligned}
+\text{不是} &= (-1)(+1) = -1, \\
+\text{不不是} &= (-1)(-1)(+1) = +1
+\end{aligned}$$
 
 也无解。$\blacksquare$
 

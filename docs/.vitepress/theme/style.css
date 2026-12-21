@@ -1,0 +1,358 @@
+/* ==========================================================================
+   细而研之 · notyetnot 视觉设计系统
+   - 日间主视觉（:root）：方案二《禅境留白 · 心镜无碍》
+   - 夜间模式（.dark）  ：方案五《松烟夜读 · 拾级而上》
+   ========================================================================== */
+
+:root {
+  /* 方案二：禅境留白（Light） */
+  --nyn-bg: #faf9f6;
+  --nyn-surface: #f1efea;
+  --nyn-card: #ffffff;
+  --nyn-hair: #e6e3dc;
+  --nyn-hair-strong: #d4cfc4;
+  --nyn-ink: #1c1c1c;
+  --nyn-muted: #6c6a64;
+  --nyn-faint: #96938c;
+  --nyn-accent: #8c6d46;
+  --nyn-accent-soft: rgba(140, 109, 70, 0.1);
+
+  /* P0 全站语义三色（日间克制东方色） */
+  --nyn-shi: #a63d2f;
+  --nyn-shi-bg: rgba(166, 61, 47, 0.09);
+  --nyn-shi-border: rgba(166, 61, 47, 0.45);
+  --nyn-fei: #2e4a62;
+  --nyn-fei-bg: rgba(46, 74, 98, 0.09);
+  --nyn-fei-border: rgba(46, 74, 98, 0.48);
+  --nyn-bu: #87847d;
+  --nyn-bu-bg: rgba(135, 132, 125, 0.12);
+  --nyn-bu-border: rgba(135, 132, 125, 0.65);
+
+  /* 映射 VitePress 核心令牌 */
+  --vp-font-family-base: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  --vp-c-bg: var(--nyn-bg);
+  --vp-c-bg-alt: var(--nyn-surface);
+  --vp-c-bg-elv: var(--nyn-card);
+  --vp-c-bg-soft: var(--nyn-surface);
+
+  --vp-c-border: var(--nyn-hair);
+  --vp-c-divider: var(--nyn-hair);
+  --vp-c-gutter: var(--nyn-hair);
+
+  --vp-c-text-1: var(--nyn-ink);
+  --vp-c-text-2: var(--nyn-muted);
+  --vp-c-text-3: var(--nyn-faint);
+
+  --vp-c-brand-1: var(--nyn-shi);
+  --vp-c-brand-2: #8f3225;
+  --vp-c-brand-3: var(--nyn-fei);
+  --vp-c-brand-soft: var(--nyn-shi-bg);
+
+  --vp-nav-bg-color: rgba(250, 249, 246, 0.88);
+  --vp-layout-max-width: 1120px;
+}
+
+.dark {
+  /* 方案五：松烟夜读（Dark） */
+  --nyn-bg: #161615;
+  --nyn-surface: #20201e;
+  --nyn-card: #262522;
+  --nyn-hair: #33312c;
+  --nyn-hair-strong: #47443d;
+  --nyn-ink: #eae5d9;
+  --nyn-muted: #a6a094;
+  --nyn-faint: #7b766c;
+  --nyn-accent: #c5a880;
+  --nyn-accent-soft: rgba(197, 168, 128, 0.14);
+
+  /* P0 全站语义三色（夜间高对比调校） */
+  --nyn-shi: #e25c49;
+  --nyn-shi-bg: rgba(226, 92, 73, 0.16);
+  --nyn-shi-border: rgba(226, 92, 73, 0.58);
+  --nyn-fei: #5e93de;
+  --nyn-fei-bg: rgba(94, 147, 222, 0.16);
+  --nyn-fei-border: rgba(94, 147, 222, 0.58);
+  --nyn-bu: #9e9c96;
+  --nyn-bu-bg: rgba(158, 156, 150, 0.15);
+  --nyn-bu-border: rgba(158, 156, 150, 0.65);
+
+  /* 映射 VitePress 夜间令牌 */
+  --vp-c-bg: var(--nyn-bg);
+  --vp-c-bg-alt: var(--nyn-surface);
+  --vp-c-bg-elv: var(--nyn-card);
+  --vp-c-bg-soft: var(--nyn-surface);
+
+  --vp-c-border: var(--nyn-hair);
+  --vp-c-divider: var(--nyn-hair);
+  --vp-c-gutter: var(--nyn-hair);
+
+  --vp-c-text-1: var(--nyn-ink);
+  --vp-c-text-2: var(--nyn-muted);
+  --vp-c-text-3: var(--nyn-faint);
+
+  --vp-c-brand-1: var(--nyn-accent);
+  --vp-c-brand-2: var(--nyn-shi);
+  --vp-c-brand-3: var(--nyn-fei);
+  --vp-c-brand-soft: var(--nyn-accent-soft);
+
+  --vp-nav-bg-color: rgba(22, 22, 21, 0.9);
+}
+
+/* 全局排版与禅境留白调校 */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--nyn-bg);
+  color: var(--nyn-ink);
+  font-family: var(--vp-font-family-base);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.VPNavBar {
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--nyn-hair) !important;
+}
+
+.VPNavBarTitle .title {
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.VPNavBarMenuLink {
+  font-size: 13.5px !important;
+  letter-spacing: 0.04em;
+}
+
+.VPFooter {
+  background-color: var(--nyn-bg) !important;
+  border-top: 1px solid var(--nyn-hair) !important;
+  padding: 36px 24px !important;
+}
+
+/* 文档正文呼吸感排版（适配单列禅境阅读） */
+.VPDoc .content-container {
+  max-width: 740px !important;
+}
+
+.vp-doc {
+  font-size: 16px;
+  line-height: 2;
+  letter-spacing: 0.02em;
+}
+
+.vp-doc h1 {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.vp-doc h2 {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-top: 1px solid var(--nyn-hair);
+  margin-top: 52px;
+  padding-top: 28px;
+}
+
+.vp-doc h3 {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-top: 34px;
+}
+
+.vp-doc blockquote {
+  border-left: 2.5px solid var(--nyn-hair-strong);
+  background: var(--nyn-surface);
+  padding: 14px 20px;
+  border-radius: 0 6px 6px 0;
+  color: var(--nyn-ink);
+  margin: 22px 0;
+}
+
+.vp-doc blockquote p {
+  margin: 0;
+  line-height: 1.95;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 22px 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.vp-doc tr {
+  background-color: transparent !important;
+  border-top: 1px solid var(--nyn-hair);
+}
+
+.vp-doc th {
+  background-color: var(--nyn-surface) !important;
+  color: var(--nyn-muted);
+  font-weight: 600;
+  border: 1px solid var(--nyn-hair);
+  padding: 10px 14px;
+}
+
+.vp-doc td {
+  border: 1px solid var(--nyn-hair);
+  padding: 10px 14px;
+}
+
+.vp-doc hr {
+  border: none;
+  border-top: 1px solid var(--nyn-hair);
+  margin: 36px 0;
+}
+
+/* MathJax SVG 完美继承明暗墨色 */
+mjx-container {
+  color: var(--nyn-ink) !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+mjx-container[display='true'] {
+  padding: 12px 0;
+  margin: 18px 0 !important;
+}
+
+/* ==========================================================================
+   全站统一语义着色类（色弱友好：颜色 + 下划线形态 + 上标符号）
+   ========================================================================== */
+.nyn-shi {
+  color: var(--nyn-shi);
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--nyn-shi-border);
+  padding-bottom: 1px;
+}
+
+.nyn-shi-head {
+  color: var(--nyn-shi);
+  font-weight: 700;
+  background: var(--nyn-shi-bg);
+  border-bottom: 2px solid var(--nyn-shi);
+  padding: 0 3px 1px;
+  border-radius: 3px;
+}
+
+.nyn-fei {
+  color: var(--nyn-fei);
+  font-weight: 600;
+  border-bottom: 1.5px dashed var(--nyn-fei-border);
+  padding-bottom: 1px;
+}
+
+.nyn-fei-head {
+  color: var(--nyn-fei);
+  font-weight: 700;
+  background: var(--nyn-fei-bg);
+  border-bottom: 2px dashed var(--nyn-fei);
+  padding: 0 3px 1px;
+  border-radius: 3px;
+}
+
+.nyn-bu-fake {
+  color: var(--nyn-fei);
+  border-bottom: 1.5px dotted var(--nyn-fei-border);
+  padding-bottom: 1px;
+}
+
+.nyn-bu-true {
+  color: var(--nyn-bu);
+  font-weight: 600;
+  background: var(--nyn-bu-bg);
+  border: 1px dashed var(--nyn-bu-border);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.nyn-copula {
+  color: var(--nyn-ink);
+  border-bottom: 1px dotted var(--nyn-hair-strong);
+}
+
+.nyn-sup {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.58em;
+  vertical-align: super;
+  margin-left: 1px;
+  opacity: 0.72;
+  line-height: 0;
+}
+
+.nyn-pos {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.56em;
+  vertical-align: super;
+  margin-left: 1px;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: var(--nyn-surface);
+  color: var(--nyn-muted);
+  border: 1px solid var(--nyn-hair);
+  line-height: 1;
+}
+
+/* 通用禅意按钮与容器 */
+.nyn-box {
+  background: var(--nyn-surface);
+  border: 1px solid var(--nyn-hair);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 26px 0;
+}
+
+.nyn-pill {
+  font-family: var(--vp-font-family-base);
+  font-size: 12.5px;
+  background: var(--nyn-bg);
+  color: var(--nyn-muted);
+  border: 1px solid var(--nyn-hair-strong);
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.nyn-pill:hover {
+  color: var(--nyn-ink);
+  border-color: var(--nyn-muted);
+}
+
+.nyn-pill.active {
+  background: var(--nyn-ink);
+  color: var(--nyn-bg);
+  border-color: var(--nyn-ink);
+}
+
+@media (max-width: 640px) {
+  .nyn-box {
+    padding: 18px 14px;
+  }
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

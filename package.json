@@ -1,0 +1,21 @@
+{
+  "name": "notyetnot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "细而研之 · 永嘉玄觉《禅宗永嘉集》“明其是非”段精读：从逐字训诂、表态楼梯到流程图与 Z₂ 数学模型",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "build": "vitepress build docs",
+    "preview:worker": "vitepress build docs && wrangler dev",
+    "deploy": "vitepress build docs && wrangler deploy"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.13",
+    "wrangler": "~4.68.0"
+  }
+}

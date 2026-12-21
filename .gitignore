@@ -1,0 +1,8 @@
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.DS_Store
+designs/

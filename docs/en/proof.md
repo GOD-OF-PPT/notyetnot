@@ -1,7 +1,7 @@
 ---
 title: "Diagrams & Mathematical Proof: Z₂ Polarity State Machine & Impossibility Theorems"
 description: "Formalizing Yongjia Xuanjue’s polarity of affirmation (+1) and negation (−1) as the two-element multiplicative group Z₂: interactive state transition machine, oscillation waveform, and five theorems proving why negation has no fixed point and 0 lies outside S."
-keywords: Z2 mathematical model,polarity state machine,tetralemma logic proof,no fixed point negation,impossibility theorem,Yongjia Xuanjue math,notyetnot
+keywords: Z2 mathematical model,polarity state machine,tetralemma logic proof,no fixed point negation,impossibility theorem,Yongjia Xuanjue math,notnotyes
 prev:
   text: Close Reading
   link: /en/close-reading

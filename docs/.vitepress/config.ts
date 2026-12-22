@@ -2,18 +2,18 @@ import { defineConfig, type HeadConfig } from 'vitepress'
 
 const SITE_URL = 'https://notnotyes.com'
 
-const DEFAULT_TITLE_ZH = '细而研之 — 永嘉玄觉《禅宗永嘉集》“明其是非”段精读 | notyetnot'
+const DEFAULT_TITLE_ZH = '细而研之 — 永嘉玄觉《禅宗永嘉集》“明其是非”段精读 | notnotyes'
 const DEFAULT_DESC_ZH =
   '永嘉玄觉《禅宗永嘉集》“明其是非”段精读：从逐字训诂、表态楼梯到流程图与 Z₂ 数学模型，辨明肯定与否定连绵细微的是非之惑。'
 const DEFAULT_KEYWORDS_ZH =
-  '细而研之,notyetnot,永嘉玄觉,禅宗永嘉集,明其是非,是非之惑,神清虑静,表态楼梯,双非,四句,中观四句,Yongjia Xuanjue,tetralemma,double negation'
+  '细而研之,notnotyes,不不是,永嘉玄觉,禅宗永嘉集,明其是非,是非之惑,神清虑静,表态楼梯,双非,四句,中观四句,Yongjia Xuanjue,tetralemma,double negation'
 
 const DEFAULT_TITLE_EN =
-  'notyetnot — Examine It Quietly: Yongjia Xuanjue’s “Clarifying Affirmation and Negation”'
+  'notnotyes — Examine It Quietly: Yongjia Xuanjue’s “Clarifying Affirmation and Negation”'
 const DEFAULT_DESC_EN =
   'An interactive close reading and Z₂ mathematical model of Tang Chan master Yongjia Xuanjue’s “Clarifying Affirmation and Negation” (明其是非): philology, the Staircase of Stance-Taking, and why negation cannot exit polarity.'
 const DEFAULT_KEYWORDS_EN =
-  'notyetnot,Yongjia Xuanjue,Clarifying Affirmation and Negation,Chan Buddhism,tetralemma,Madhyamaka,double negation,Z2 group polarity,apophatic language,close reading'
+  'notnotyes,not not yes,Yongjia Xuanjue,Clarifying Affirmation and Negation,Chan Buddhism,tetralemma,Madhyamaka,double negation,Z2 group polarity,apophatic language,close reading'
 
 export default defineConfig({
   cleanUrls: true,
@@ -33,7 +33,7 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       title: '细而研之',
-      titleTemplate: ':title · 细而研之 notyetnot',
+      titleTemplate: ':title · 细而研之 notnotyes',
       description: DEFAULT_DESC_ZH,
       themeConfig: {
         siteTitle: '细而研之',
@@ -70,11 +70,11 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       link: '/en/',
-      title: 'notyetnot',
-      titleTemplate: ':title · notyetnot',
+      title: 'notnotyes',
+      titleTemplate: ':title · notnotyes',
       description: DEFAULT_DESC_EN,
       themeConfig: {
-        siteTitle: 'notyetnot · 细而研之',
+        siteTitle: 'notnotyes · 细而研之',
         nav: [
           { text: 'Home', link: '/en/' },
           { text: '5-Min Guide', link: '/en/quick' },
@@ -100,7 +100,7 @@ export default defineConfig({
         returnToTopLabel: 'Back to top',
         footer: {
           message: 'With a clear spirit and quiet mind, examine it closely.',
-          copyright: 'notyetnot · Yongjia Xuanjue’s “Clarifying Affirmation and Negation”'
+          copyright: 'notnotyes · Yongjia Xuanjue’s “Clarifying Affirmation and Negation”'
         }
       }
     }
@@ -110,16 +110,7 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#FAF9F6', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#161615', media: '(prefers-color-scheme: dark)' }],
-    ['meta', { name: 'author', content: '细而研之 · notyetnot' }],
-    ['meta', { property: 'og:site_name', content: '细而研之 · notyetnot' }],
     ['meta', { property: 'og:image', content: `${SITE_URL}/og-card.svg` }],
-    [
-      'meta',
-      {
-        property: 'og:image:alt',
-        content: '细而研之 · notyetnot — Yongjia Xuanjue’s Clarifying Affirmation and Negation'
-      }
-    ],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: `${SITE_URL}/og-card.svg` }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -154,8 +145,8 @@ export default defineConfig({
     const fullTitle = isHome
       ? (fm.title as string) || (isEn ? DEFAULT_TITLE_EN : DEFAULT_TITLE_ZH)
       : isEn
-        ? `${(fm.title as string) || pageData.title || 'notyetnot'} · notyetnot`
-        : `${(fm.title as string) || pageData.title || '细而研之'} · 细而研之 notyetnot`
+        ? `${(fm.title as string) || pageData.title || 'notnotyes'} · notnotyes`
+        : `${(fm.title as string) || pageData.title || '细而研之'} · 细而研之 notnotyes`
 
     const desc =
       (fm.description as string) ||
@@ -164,8 +155,16 @@ export default defineConfig({
     const keywords =
       (fm.keywords as string) || (isEn ? DEFAULT_KEYWORDS_EN : DEFAULT_KEYWORDS_ZH)
 
+    const siteBrand = isEn ? 'notnotyes · Examine It Quietly' : '细而研之 · notnotyes'
+    const ogImageAlt = isEn
+      ? 'notnotyes · Examine It Quietly — Yongjia Xuanjue’s Clarifying Affirmation and Negation'
+      : '细而研之 · notnotyes — 永嘉玄觉《禅宗永嘉集》“明其是非”段精读'
+
+    head.push(['meta', { name: 'author', content: siteBrand }])
     head.push(['meta', { name: 'keywords', content: keywords }])
     head.push(['link', { rel: 'canonical', href: canonicalUrl }])
+    head.push(['meta', { property: 'og:site_name', content: siteBrand }])
+    head.push(['meta', { property: 'og:image:alt', content: ogImageAlt }])
     head.push(['meta', { property: 'og:locale', content: isEn ? 'en_US' : 'zh_CN' }])
     head.push(['meta', { property: 'og:locale:alternate', content: isEn ? 'zh_CN' : 'en_US' }])
     head.push(['meta', { property: 'og:type', content: isHome ? 'website' : 'article' }])
@@ -195,8 +194,8 @@ export default defineConfig({
       ? {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
-          name: isEn ? 'notyetnot · Examine It Quietly' : '细而研之 · notyetnot',
-          alternateName: isEn ? '细而研之' : 'notyetnot',
+          name: isEn ? 'notnotyes · Examine It Quietly' : '细而研之 · notnotyes',
+          alternateName: isEn ? '细而研之' : 'notnotyes',
           url: canonicalUrl,
           inLanguage: isEn ? 'en-US' : 'zh-CN',
           description: desc,
@@ -212,11 +211,11 @@ export default defineConfig({
           mainEntityOfPage: canonicalUrl,
           author: {
             '@type': 'Organization',
-            name: isEn ? 'notyetnot' : '细而研之 · notyetnot'
+            name: isEn ? 'notnotyes' : '细而研之 · notnotyes'
           },
           publisher: {
             '@type': 'Organization',
-            name: isEn ? 'notyetnot' : '细而研之 · notyetnot'
+            name: isEn ? 'notnotyes' : '细而研之 · notnotyes'
           }
         }
 

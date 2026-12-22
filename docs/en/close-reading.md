@@ -1,7 +1,7 @@
 ---
 title: "Close Reading: Punctuation, Verbal Grammar & Blade-Target Pairing"
 description: "Line-by-line philological reading of Yongjia Xuanjue’s “Clarifying Affirmation and Negation”: correcting traditional mis-punctuation, unlocking the verbal reading of Shi (affirm) and Fei (negate), dissecting three grammatical roles of Shi, and pairing the Four Nots with the Two Falls."
-keywords: close reading,Classical Chinese philology,Ming Qi Shi Fei,Yongjia Ji,Madhyamaka tetralemma rewritten,verbal negation,Four Nots Two Falls,notyetnot
+keywords: close reading,Classical Chinese philology,Ming Qi Shi Fei,Yongjia Ji,Madhyamaka tetralemma rewritten,verbal negation,Four Nots Two Falls,notnotyes
 prev:
   text: 5-Minute Guide
   link: /en/quick

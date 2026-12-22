@@ -1,7 +1,7 @@
 ---
 title: "Memorize It: Six-Block Relay Structure, Mnemonic & Cloze Drill"
 description: "Master the complete Classical Chinese text and structure of Yongjia Xuanjue’s “Clarifying Affirmation and Negation” using the 6-block relay skeleton (Negation → Affirmation → Non-arising), a 5-line mnemonic, and a 3-mode interactive cloze drill."
-keywords: memorize Classical Chinese,Ming Qi Shi Fei mnemonic,interactive cloze drill,six-block relay,Yongjia Xuanjue,notyetnot
+keywords: memorize Classical Chinese,Ming Qi Shi Fei mnemonic,interactive cloze drill,six-block relay,Yongjia Xuanjue,notnotyes
 prev:
   text: Q&A Addendum
   link: /en/qa

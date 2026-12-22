@@ -281,8 +281,8 @@ export const PASSAGE_BLOCKS: PassageBlock[] = [
       '“绵”是连绵振荡，“微”是越到高处越难自察。全段最后不给公式，只交代唯一读法：像浑水不去搅动般令心静下来，在心里刚冒出“对”或“不对”的刹那，亲眼看见它。',
     summaryEn:
       '“Continuous” (绵) is endless oscillation; “subtle” (微) is how invisible higher stances become. Yongjia closes with no doctrinal formula—only one method: let the mind settle like muddy water left unstirred, and witness each stance the moment it arises.',
-    extra: '全段以“细而研之”收束，而贯穿两级阶梯的“未是”，正是“notyetnot（未是不）”的由来。',
-    extraEn: 'The passage closes with “examine it closely” (细而研之), while “not yet” (未是) across the staircase inspires the name notyetnot.'
+    extra: '全段以“细而研之”为中文站名；英文域名与站名“notnotyes”则直取第 ⑤ 块收束三字“不不是”——不作肯定，亦不刻意憋着“不肯定”。',
+    extraEn: '“Examine It Closely” (细而研之) names the Chinese site, while notnotyes comes directly from Block ⑤’s closing phrase 不不是—neither affirming nor straining “not to affirm.”'
   }
 ]
 

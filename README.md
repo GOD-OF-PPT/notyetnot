@@ -1,10 +1,10 @@
-# notyetnot · 细而研之
+# notnotyes · 细而研之
 
 > 是非之惑，绵微难见；神清虑静，细而研之。
 
 永嘉玄觉《禅宗永嘉集》“明其是非”段的精读网站：从逐字训诂，到“表态楼梯”，再到流程图与 $\mathbb{Z}_2$ 数学模型。
 
-**not yet not**：“未是不”。只是非，未是是；只是是，未是不。
+**not not yes（不不是）**：取自原文收束句“未是不非不不非、不是不不是”——破非即是是（+1），未是不不是（0）。
 
 - **正式线上地址（中文）**：https://notnotyes.com（`www.notnotyes.com` 自动 301 跳转至根域名）
 - **正式线上地址（English）**：https://notnotyes.com/en/
@@ -16,8 +16,8 @@
 - **夜间模式（松烟夜读）**：静夜松烟墨 `#161615` 搭配砚台灰与高对比珊瑚朱红 / 石青冰蓝 / 泥金，自动跟随系统深色模式并支持顶栏一键切换。
 - **逐句精读（`/close-reading`）**：人工逐字词性标注（区分系词、代词与肯定动词）、校正/误断一键对比、七字三“是”显微解剖，以及**四不（刀）↔ 两堕（靶）SVG 配对连线**。
 - **图解与证明（`/proof`）**：表态楼梯流程图 + **交互式 SVG $\mathbb{Z}_2$ 状态转移机 & 实时振荡波形图 $p_k = (-1)^k p_0$** + MathJax 服务端渲染五条定理证明。
-- **完整学习路径**：首页 `/` → 五分钟读懂 `/quick`（含裁判剧场）→ 逐句精读 `/close-reading` → 图解与证明 `/proof` → 问答 `/qa` → 记住它 `/remember`（三档交互填空训练）→ 关于 `/about`（术语检索表与 14 步讨论脉络）。
-- **SEO / TDK**：全站 7 页独立定制 `<title>`、`description`、`keywords`、Open Graph、Canonical URL、JSON-LD 结构化数据与自动生成的 `sitemap.xml`。
+- **完整学习路径**：首页 `/` → 五分钟读懂 `/quick`（含裁判剧场）→ 逐句精读 `/close-reading` → 图解与证明 `/proof` → 问答 `/qa` → 记住它 `/remember`（三档交互填空训练）→ 关于 `/about`（永嘉玄觉典籍背景与 13 条双语术语检索表）。
+- **SEO / TDK**：中英双语全站 14 页独立定制 `<title>`、`description`、`keywords`、Open Graph、Canonical URL、双向 `hreflang`、JSON-LD 结构化数据与自动生成的 `sitemap.xml`。
 
 ## 仓库文件
 

@@ -1,7 +1,7 @@
 ---
 title: "Q&A Addendum: Apophatic Strategy, Journey of “Not” & Textual Evidence"
 description: "Four deep follow-up questions on Yongjia Xuanjue’s “Clarifying Affirmation and Negation”: why the text opens at Level 2, why Yongjia adds Bu outside Shi/Fei, how to memorize the passage, and textual proof that the opening Nots are Double Negation."
-keywords: Yongjia Xuanjue QA,apophatic vs kataphatic,Zongmi,double negation evidence,journey of Bu,Chan textual analysis,notyetnot
+keywords: Yongjia Xuanjue QA,apophatic vs kataphatic,Zongmi,double negation evidence,journey of Bu,Chan textual analysis,notnotyes
 prev:
   text: Diagrams & Proof
   link: /en/proof

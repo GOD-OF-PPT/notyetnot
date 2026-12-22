@@ -1,9 +1,9 @@
 ---
 title: "5-Minute Guide: The Staircase of Stance-Taking & The Referee"
 description: "Skip the dizzying double negations and grasp Yongjia Xuanjue’s “Clarifying Affirmation and Negation” in five minutes through the 4-level Staircase of Stance-Taking, the insomnia analogy, and the interactive Referee scene."
-keywords: 5-minute guide,Staircase of Stance-Taking,Yongjia Xuanjue explained,Chan philosophy,double negation trap,insomnia analogy,referee paradox,notyetnot
+keywords: 5-minute guide,Staircase of Stance-Taking,Yongjia Xuanjue explained,Chan philosophy,double negation trap,insomnia analogy,referee paradox,notnotyes
 prev:
-  text: Home · notyetnot
+  text: Home · notnotyes
   link: /en/
 next:
   text: Close Reading
@@ -29,10 +29,10 @@ The entire passage traces a four-step ascent. On the first three steps you feel 
 | **3** | “My position is: neither affirm nor negate.” | **非是非非之是** *(Affirmation of Neither)* | Still a stance—only higher-order |
 | **4** | No stance arises in the mind at all | **不非不不非、不是不不是** *(Non-arising)* | What the passage points toward (dashed) |
 
-The name **notyetnot** (*未是不*) mirrors the relay of this staircase:
+The site name and domain **notnotyes** (*不不是*) sit right on the watershed between Level 3 and Level 4:
 
-- Merely negation, **not yet** affirmation (Level 2 has not yet reached Level 3);
-- Merely affirmation, **not yet** non-arising (Level 3 has not yet reached Level 4).
+- On Level 3, treating double negation as a dialectical move (**非破非非，即是是**) bounces `not-not` straight back to `yes` (+1);
+- On Level 4, Yongjia’s closing **不不是** (*not-not-yes*) means neither affirming nor even straining “not to affirm.”
 
 ---
 

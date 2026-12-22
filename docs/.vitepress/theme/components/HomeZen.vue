@@ -13,7 +13,7 @@ const prefix = computed(() => (isEn.value ? '/en' : ''))
   <div class="zen-home" :class="{ 'is-en': isEn }">
     <!-- 第一屏：静默开题（方案二禅境留白） -->
     <section class="zen-opening">
-      <div class="zen-kicker">YONGJIA XUANJUE · NOT YET NOT</div>
+      <div class="zen-kicker">YONGJIA XUANJUE · NOT NOT YES</div>
 
       <template v-if="!isEn">
         <h1 class="zen-epigraph">
@@ -23,7 +23,7 @@ const prefix = computed(() => (isEn.value ? '/en' : ''))
         <p class="zen-sub">
           永嘉玄觉《禅宗永嘉集》“明其是非”段精读<br />
           <span class="zen-formula">
-            <span class="zf-part">not yet not（未是不）</span><span class="zf-sep">：</span><span class="zf-part">只是非，未是是；只是是，未是不</span>
+            <span class="zf-part">not not yes（不不是）</span><span class="zf-sep">：</span><span class="zf-part">破非即是是，未是不不是</span>
           </span>
         </p>
       </template>
@@ -37,8 +37,8 @@ const prefix = computed(() => (isEn.value ? '/en' : ''))
         <p class="zen-sub">
           A Close Reading of Yongjia Xuanjue’s “Clarifying Affirmation and Negation”<br />
           <span class="zen-formula">
-            <span class="zf-part">not yet not (未是不)</span><span class="zf-sep"> · </span><span class="zf-part">merely negation, not yet affirmation;</span>
-            <span class="zf-part">merely affirmation, not yet non-arising</span>
+            <span class="zf-part">not not yes (不不是)</span><span class="zf-sep"> · </span><span class="zf-part">double negation returns to yes; </span>
+            <span class="zf-part">non-arising lets go of even “not-yes”</span>
           </span>
         </p>
       </template>

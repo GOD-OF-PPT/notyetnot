@@ -1,7 +1,7 @@
 ---
 title: "About: Yongjia Xuanjue, Textual Context & Core Glossary"
-description: "Explore the historical context of Tang Chan master Yongjia Xuanjue and his “Clarifying Affirmation and Negation,” the origin of the name notyetnot, comparative readings with Song of Enlightenment and Nāgārjuna, limits of the Z₂ analogy, and a searchable 13-term bilingual glossary."
-keywords: Yongjia Xuanjue,Collected Works of Chan Master Yongjia,Clarifying Affirmation and Negation,notyetnot,Chan Buddhism glossary,Song of Enlightenment,Nagarjuna tetralemma
+description: "Explore the historical context of Tang Chan master Yongjia Xuanjue and his “Clarifying Affirmation and Negation,” the origin of the name notnotyes, comparative readings with Song of Enlightenment and Nāgārjuna, limits of the Z₂ analogy, and a searchable 13-term bilingual glossary."
+keywords: Yongjia Xuanjue,Collected Works of Chan Master Yongjia,Clarifying Affirmation and Negation,notnotyes,Chan Buddhism glossary,Song of Enlightenment,Nagarjuna tetralemma
 prev:
   text: Memorize It
   link: /en/remember
@@ -23,7 +23,7 @@ In the passage **“Clarifying Affirmation and Negation”** (*明其是非*), Y
 ## 2. Origin of the Name
 
 - **Examine It Quietly (*细而研之*)**: drawn from the closing phrase *神清虑静，细而研之*. Rather than handing down a final proposition or formula, the text closes with a single practice: let the mind settle and look closely.
-- **notyetnot**: “not yet” translates Yongjia’s recurring copula **未是** (“is not yet”). Read together, it captures the whole ascent of the staircase—*merely negation, not yet affirmation; merely affirmation, not yet non-arising* (只是非，未是是；只是是，未是不).
+- **notnotyes (*不不是*)**: drawn verbatim from the final three characters of Block ⑤—*未是不非不不非、不是**不不是***—carrying a deliberate double resonance. Inside the polarity loop (Level 3), treating “not-not” as logical double negation (*非破非非，即是是*) simply bounces back to **Yes** ($+1$). Beyond the loop (Level 4, $0 \notin S$), Yongjia’s **不不是** (*not-not-yes*) means neither affirming nor even straining “not to affirm”—letting the impulse to judge subside altogether.
 
 ---
 

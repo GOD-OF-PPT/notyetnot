@@ -1,5 +1,5 @@
 /* ==========================================================================
-   细而研之 · notyetnot 视觉设计系统
+   细而研之 · notnotyes 视觉设计系统
    - 日间主视觉（:root）：方案二《禅境留白 · 心镜无碍》
    - 夜间模式（.dark）  ：方案五《松烟夜读 · 拾级而上》
    ========================================================================== */
@@ -52,6 +52,14 @@
 
   --vp-nav-bg-color: rgba(250, 249, 246, 0.88);
   --vp-layout-max-width: 1120px;
+}
+
+:root:lang(en) {
+  --vp-font-family-base: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+}
+
+:root:lang(en) .VPNavBarTitle .title {
+  letter-spacing: 0.06em;
 }
 
 .dark {

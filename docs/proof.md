@@ -1,7 +1,7 @@
 ---
 title: 图解与数学证明：Z₂ 极性状态机与不可达定理
 description: 将永嘉玄觉的肯定与否定建立为两元乘法群 Z₂ = ({+1, −1}, ×)，通过交互式状态转移机、实时振荡波形与闭合、振荡、不可达、不可说五条定理，严格证明为何靠否定走不出是非轴。
-keywords: 图解与证明,Z2群论模型,极性状态机,是非数学证明,取反无不动点,双重否定,四句逻辑,tetralemma logic,Z2 group polarity,细而研之,notyetnot
+keywords: 图解与证明,Z2群论模型,极性状态机,是非数学证明,取反无不动点,双重否定,四句逻辑,tetralemma logic,Z2 group polarity,细而研之,notnotyes
 prev:
   text: 逐句精读
   link: /close-reading
